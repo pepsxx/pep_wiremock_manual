@@ -1,9 +1,9 @@
 package pep;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.wiremock.gui.WireMockGuiExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import pep.util.LogoUtil;
 
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.options;
@@ -23,7 +23,9 @@ public class PepWiremockManualMain {
         );
 
         wireMockServer.start();
+        log.info(LogoUtil.getLineStr());
         log.info("WireMock Started:  http://localhost:{}",PORT_NUMBER);
         log.info("WireMock AdminGui: http://localhost:{}/__admin/gui",PORT_NUMBER);
+        log.info(LogoUtil.getLineStr());
     }
 }

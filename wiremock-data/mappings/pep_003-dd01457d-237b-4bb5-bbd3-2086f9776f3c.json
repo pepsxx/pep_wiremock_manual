@@ -1,0 +1,23 @@
+{
+  "id" : "dd01457d-237b-4bb5-bbd3-2086f9776f3c",
+  "name" : "pep_003",
+  "request" : {
+    "urlPath" : "/api/users3",
+    "method" : "POST"
+  },
+  "response" : {
+    "status" : 200,
+    "body" : "{\n  \"name\": \"{{#if (eq (jsonPath request.body '$.name') 'yes')}}Aleksandr{{else}}Unknown{{/if}}\",\n  \"email\": \"{{#if (eq (jsonPath request.body '$.email') 'yes')}}test@example.com{{else}}Unknown{{/if}}\"\n}",
+    "headers" : {
+      "Content-Type" : "application/json"
+    },
+    "transformers" : [ "response-template" ]
+  },
+  "uuid" : "dd01457d-237b-4bb5-bbd3-2086f9776f3c",
+  "persistent" : true,
+  "priority" : 3,
+  "metadata" : {
+    "section" : "pep"
+  },
+  "insertionIndex" : 0
+}

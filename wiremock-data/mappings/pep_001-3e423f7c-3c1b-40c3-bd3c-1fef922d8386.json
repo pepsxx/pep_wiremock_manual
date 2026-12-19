@@ -1,0 +1,23 @@
+{
+  "id" : "3e423f7c-3c1b-40c3-bd3c-1fef922d8386",
+  "name" : "pep_001",
+  "request" : {
+    "urlPath" : "/api/users1",
+    "method" : "GET"
+  },
+  "response" : {
+    "status" : 200,
+    "body" : "{\n  \"id\": 1,\n  \"name\": \"Aleksandr\",\n  \"email\": \"test@example.com\"\n}",
+    "headers" : {
+      "Content-Type" : "application/json"
+    },
+    "transformers" : [ "response-template" ]
+  },
+  "uuid" : "3e423f7c-3c1b-40c3-bd3c-1fef922d8386",
+  "persistent" : true,
+  "priority" : 1,
+  "metadata" : {
+    "section" : "pep"
+  },
+  "insertionIndex" : 2
+}

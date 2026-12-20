@@ -111,6 +111,7 @@ public final class HelpPrintUtil {
                      - Files directory is taken from the environment, properties file
                        or default value, depending on availability.
                 
+                
                 NOTES
                 -----
                 

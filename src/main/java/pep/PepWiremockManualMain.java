@@ -6,6 +6,7 @@ import com.wiremock.gui.WireMockGuiExtension;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pep.util.ConfigUtil;
+import pep.util.HelpPrintUtil;
 import pep.util.LogoUtil;
 
 public class PepWiremockManualMain {
@@ -16,6 +17,8 @@ public class PepWiremockManualMain {
     static void main(String[] args) {
 
         log.info("\n{}", LogoUtil.getLogoStr());
+        log.info("\n{}", HelpPrintUtil.getHelpStr());
+        log.info(LogoUtil.getLineStr());
 
         log.info("doConfig:");
         final var port = ConfigUtil.getPort(args);

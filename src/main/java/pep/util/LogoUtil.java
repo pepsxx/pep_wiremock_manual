@@ -2,13 +2,12 @@ package pep.util;
 
 import org.jspecify.annotations.NonNull;
 
-public class LogoUtil {
+public final class LogoUtil {
 
     private LogoUtil() {
     }
 
-    private static final String LINE_STR = """
-            -----------------------------------------------------------------------------""";
+    private static final String LINE_STR = "-----------------------------------------------------------------------------";
     private static final String LOGO_STR = """
             -                                              $$                           -
             - $$$$$$$$     $$$$$$   $$$$$$$$            $$$$$$$$  $$$$  $$$$ $$$$  $$$$ -

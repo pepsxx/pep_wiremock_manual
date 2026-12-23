@@ -7,9 +7,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import pep.util.ConfigUtil;
 import pep.util.HelpPrintUtil;
+import pep.util.JarDirUtil;
 import pep.util.LogoUtil;
 
 public class PepWiremockManualMain {
+
+    static {
+        System.setProperty("LOG_DIR", JarDirUtil.getJarDir().resolve("logs").toString());
+    }
 
     private static final Logger log = LoggerFactory.getLogger(PepWiremockManualMain.class);
 
@@ -23,7 +28,7 @@ public class PepWiremockManualMain {
         log.info("doConfig:");
         final var port = ConfigUtil.getPort(args);
         final var bindAddress = ConfigUtil.getBindAddress(args);
-        final var usingFilesUnderDirectory = ConfigUtil.getUsingFilesUnderDirectory(args);
+        final var usingFilesUnderDirectory = JarDirUtil.resolveAbsolutePathAsString(ConfigUtil.getUsingFilesUnderDirectory(args));
         final var extension = new WireMockGuiExtension();
         log.info("- Port: {}", port);
         log.info("- Extension: {}", extension.getClass().getSimpleName());
@@ -48,8 +53,4 @@ public class PepWiremockManualMain {
         log.info("- WireMock curl to save stub: curl -X POST http://localhost:{}/__admin/mappings/save", wireMockServer.port());
         log.info(LogoUtil.getLineStr());
     }
-
-
 }
-
-

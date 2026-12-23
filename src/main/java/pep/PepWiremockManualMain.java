@@ -31,6 +31,9 @@ public class PepWiremockManualMain {
         log.info("- UsingFilesUnderDirectory: {}", usingFilesUnderDirectory);
         log.info(LogoUtil.getLineStr());
 
+        ConfigUtil.doMakeDir(usingFilesUnderDirectory);
+        log.info(LogoUtil.getLineStr());
+
         final var wireMockServer = new WireMockServer(
                 WireMockConfiguration.options()
                         .port(port)
@@ -42,8 +45,11 @@ public class PepWiremockManualMain {
         wireMockServer.start();
         log.info("- WireMock Started:  http://localhost:{}", wireMockServer.port());
         log.info("- WireMock AdminGui: http://localhost:{}/__admin/gui", wireMockServer.port());
+        log.info("- WireMock curl to save stub: curl -X POST http://localhost:{}/__admin/mappings/save", wireMockServer.port());
         log.info(LogoUtil.getLineStr());
     }
+
+
 }
 
 

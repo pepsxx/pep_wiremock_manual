@@ -5,6 +5,10 @@ import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 /**
  * Утилитный класс для получения конфигурационных параметров WireMock.
  *
@@ -171,6 +175,30 @@ public final class ConfigUtil {
             return propertyValue;
         } else {
             return defaultValue;
+        }
+    }
+
+
+    /**
+     * Создаёт каталоги {@code mappings} и {@code __files} в корне файлового
+     * хранилища WireMock. Необходимо вызывать до сохранения заглушек
+     * ({@code POST /__admin/mappings/save}), так как WireMock не создаёт их сам.
+     * Идемпотентен. Ошибки ввода-вывода логируются и не пробрасываются.
+     *
+     * @param usingFilesUnderDirectory корневой каталог файлового хранилища WireMock
+     */
+    public static void doMakeDir(final String usingFilesUnderDirectory) {
+        log.info("doMakeDir:");
+        final var rootDir = Path.of(usingFilesUnderDirectory);
+        final Path filesPath = rootDir.resolve("__files");
+        final Path mappingPath = rootDir.resolve("mappings");
+        try {
+            log.info("- MakeDir: {}", filesPath);
+            Files.createDirectories(filesPath);
+            log.info("- MakeDir: {}", mappingPath);
+            Files.createDirectories(mappingPath);
+        } catch (IOException _) {
+            log.info("Exception during an attempt to create a directory");
         }
     }
 }
